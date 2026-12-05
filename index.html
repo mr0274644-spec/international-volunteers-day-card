@@ -623,15 +623,30 @@
                 }
             }
 
-            // Capture exact 1229x1536 element without parent scale distortion
+            const scaler = document.querySelector(".preview-scaler");
             const targetCard = document.getElementById("volunteer-card");
+
+            // সাময়িকভাবে scale বন্ধ করে একদম 1229x1536 সাইজে ক্যাপচার
+            const prevTransform = scaler.style.transform;
+            scaler.style.transform = "none";
+
+            // ইমেজ ও ফন্ট যেন ক্যানভাসে ঠিকমতো রেন্ডার হয়
+            await new Promise(resolve => setTimeout(resolve, 150));
+
             html2canvas(targetCard, {
                 width: 1229,
                 height: 1536,
+                windowWidth: 1229,
+                windowHeight: 1536,
                 scale: 1,
                 useCORS: true,
-                allowTaint: true
+                allowTaint: true,
+                scrollX: 0,
+                scrollY: 0
             }).then(canvas => {
+                // আবার আগের প্রিভিউ স্কেলে ফিরিয়ে আনা
+                scaler.style.transform = prevTransform;
+
                 const link = document.createElement("a");
                 link.download = `${nameVal.replace(/\s+/g, "_")}_${cardId}_1229x1536.png`;
                 link.href = canvas.toDataURL("image/png");
@@ -641,10 +656,12 @@
                 btn.innerText = "সাবমিট ও কার্ড ডাউনলোড করুন";
                 statusEl.style.color = "#15803d";
                 statusEl.innerText = "সফলভাবে ডাটা সংরক্ষিত হয়েছে এবং কার্ড ডাউনলোড শুরু হয়েছে!";
+            }).catch(err => {
+                scaler.style.transform = prevTransform;
+                console.error("Download error:", err);
+                btn.disabled = false;
+                btn.innerText = "সাবমিট ও কার্ড ডাউনলোড করুন";
+                statusEl.style.color = "#dc2626";
+                statusEl.innerText = "ছবি ডাউনলোডে সমস্যা হয়েছে, আবার চেষ্টা করুন।";
             });
         }
-
-        updateCard();
-    </script>
-</body>
-</html>
