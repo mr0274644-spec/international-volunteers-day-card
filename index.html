@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
@@ -513,9 +513,17 @@
 
         let hasPhoto = "No";
         let uploadedUserImg = null;
-        let orgLogoImg = new Image();
-        orgLogoImg.crossOrigin = "anonymous";
-        orgLogoImg.src = "logo.png";
+
+        // লোগো ফাইলটি ফ্রেশভাবে লোড করার হেল্পার ফাংশন
+        function loadOrgLogoFresh(src = "logo.png") {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.crossOrigin = "anonymous";
+                img.onload = () => resolve(img);
+                img.onerror = () => resolve(null);
+                img.src = `${src}?v=${Date.now()}`;
+            });
+        }
 
         function getSelectedTypes() {
             const selected = [];
@@ -564,7 +572,6 @@
             reader.readAsDataURL(file);
         }
 
-        // Helper: Wrapped text drawer for Canvas
         function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
             const words = text.split(" ");
             let line = "";
@@ -585,7 +592,6 @@
             return currentY + lineHeight;
         }
 
-        // Helper: Draw label + wrapped value on same/next line cleanly
         function drawLabeledWrapped(ctx, label, value, x, y, maxWidth, lineHeight, labelFont, valueFont, labelColor, valueColor) {
             ctx.font = labelFont;
             ctx.fillStyle = labelColor;
@@ -619,7 +625,6 @@
             return nextY;
         }
 
-        // Helper: Draw image with "object-fit: cover"
         function drawCoverImage(ctx, img, dx, dy, dw, dh) {
             if (!img || !img.complete || img.naturalWidth === 0) return;
             const imgRatio = img.naturalWidth / img.naturalHeight;
@@ -649,6 +654,9 @@
             canvas.height = H;
             const ctx = canvas.getContext("2d");
 
+            // লোগো লোড নিশ্চিত করা
+            const freshLogo = await loadOrgLogoFresh("logo.png");
+
             // Background Gradient
             const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
             bgGrad.addColorStop(0, "#fffafa");
@@ -671,11 +679,11 @@
             ctx.fillRect(0, 0, W, 22);
 
             // Center Watermark Logo
-            if (orgLogoImg.complete && orgLogoImg.naturalWidth > 0) {
+            if (freshLogo && freshLogo.naturalWidth > 0) {
                 ctx.save();
                 ctx.globalAlpha = 0.08;
                 const wmSize = 660;
-                ctx.drawImage(orgLogoImg, (W - wmSize) / 2, (H - wmSize) / 2 + 40, wmSize, wmSize);
+                drawCoverImage(ctx, freshLogo, (W - wmSize) / 2, (H - wmSize) / 2 + 40, wmSize, wmSize);
                 ctx.restore();
             }
 
@@ -700,7 +708,9 @@
             ctx.strokeStyle = "#dc2626";
             ctx.stroke();
             ctx.clip();
-            drawCoverImage(ctx, orgLogoImg, rowStartX, 112 - logoSize / 2, logoSize, logoSize);
+            if (freshLogo && freshLogo.naturalWidth > 0) {
+                drawCoverImage(ctx, freshLogo, rowStartX, 112 - logoSize / 2, logoSize, logoSize);
+            }
             ctx.restore();
 
             // Org Name
@@ -780,11 +790,9 @@
             const lblFont = "700 28px 'Hind Siliguri', sans-serif";
             const valFont = "600 28px 'Hind Siliguri', sans-serif";
 
-            // Name
             curY = drawLabeledWrapped(ctx, "নাম: ", dataObj.name, innerX, curY, innerMaxW, 38, lblFont, valFont, "#7f1d1d", "#0f172a");
             curY += 12;
 
-            // Type Badges
             ctx.font = lblFont;
             ctx.fillStyle = "#7f1d1d";
             const typeLblW = ctx.measureText("টাইপ: ").width;
@@ -807,15 +815,12 @@
             });
             curY += 52;
 
-            // District
             curY = drawLabeledWrapped(ctx, "জেলা: ", dataObj.district, innerX, curY, innerMaxW, 38, lblFont, valFont, "#7f1d1d", "#0f172a");
             curY += 12;
 
-            // Upazila
             curY = drawLabeledWrapped(ctx, "উপজেলা: ", dataObj.upazila, innerX, curY, innerMaxW, 38, lblFont, valFont, "#7f1d1d", "#0f172a");
             curY += 12;
 
-            // Experience
             drawLabeledWrapped(ctx, "স্বেচ্ছায় সেবায় আমার অভিজ্ঞতা: ", dataObj.experience, innerX, curY, innerMaxW, 36, lblFont, "600 26px 'Hind Siliguri', sans-serif", "#7f1d1d", "#0f172a");
 
             // Pledge Section
