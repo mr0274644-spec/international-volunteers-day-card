@@ -1,11 +1,10 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>আন্তর্জাতিক স্বেচ্ছাসেবী দিবস ২০২৬ - Digital Card</title>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         * {
             box-sizing: border-box;
@@ -44,7 +43,6 @@
             align-items: flex-start;
         }
 
-        /* Form Panel */
         .form-panel {
             background: #ffffff;
             padding: 24px;
@@ -130,10 +128,10 @@
             text-align: center;
         }
 
-        /* Scaled Preview Wrapper so 1229x1536 fits nicely on screen */
+        /* Preview Card */
         .preview-stage {
             width: 430px;
-            height: 538px; /* 1536 * 0.35 ≈ 537.6 */
+            height: 538px;
             overflow: hidden;
             border-radius: 16px;
             box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
@@ -146,8 +144,6 @@
             transform: scale(0.35);
             transform-origin: top left;
         }
-
-        /* Exact 1229px x 1536px Card */
         #volunteer-card {
             width: 1229px;
             height: 1536px;
@@ -160,8 +156,6 @@
             padding: 56px 68px 52px;
             border: 14px solid #991b1b;
         }
-
-        /* Decorative Top & Bottom Accent Bars */
         .top-ribbon {
             position: absolute;
             top: 0;
@@ -170,8 +164,6 @@
             height: 22px;
             background: linear-gradient(90deg, #dc2626, #f59e0b, #dc2626);
         }
-
-        /* Watermark Logo in Center */
         .watermark-layer {
             position: absolute;
             inset: 0;
@@ -187,8 +179,6 @@
             object-fit: contain;
             opacity: 0.08;
         }
-
-        /* Card Content above Watermark */
         .card-content {
             position: relative;
             z-index: 2;
@@ -197,8 +187,6 @@
             height: 100%;
             justify-content: space-between;
         }
-
-        /* Header Section */
         .card-header {
             text-align: center;
             border-bottom: 3px solid #fecaca;
@@ -219,13 +207,11 @@
             background: #ffffff;
             padding: 6px;
             border: 3px solid #dc2626;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
         }
         .org-title {
             font-size: 46px;
             font-weight: 700;
             color: #7f1d1d;
-            letter-spacing: 0.5px;
             line-height: 1.15;
         }
         .org-slogan {
@@ -246,8 +232,6 @@
             font-weight: 500;
             color: #64748b;
         }
-
-        /* Middle Section: Photo Left + Details Right */
         .middle-section {
             display: flex;
             gap: 46px;
@@ -262,21 +246,18 @@
             overflow: hidden;
             border: 6px solid #dc2626;
             background: #f1f5f9;
-            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
         }
         .photo-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
-
         .details-box {
             flex: 1;
             background: rgba(255, 255, 255, 0.88);
             border: 2px solid #e2e8f0;
             border-radius: 24px;
             padding: 28px 32px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
         }
         .field-line {
             margin-bottom: 18px;
@@ -313,8 +294,6 @@
             font-size: 24px;
             font-weight: 700;
         }
-
-        /* Pledge / Angikar Section */
         .pledge-section {
             margin-top: 28px;
             background: rgba(254, 242, 242, 0.92);
@@ -334,8 +313,6 @@
             color: #1e293b;
             line-height: 1.48;
         }
-
-        /* Footer Section: QR Left, ID & Verified Right */
         .card-footer {
             margin-top: 26px;
             padding-top: 22px;
@@ -367,7 +344,6 @@
             font-weight: 600;
             color: #475569;
         }
-
         .verify-area {
             text-align: right;
         }
@@ -447,33 +423,30 @@
             <div id="status-text"></div>
         </div>
 
-        <!-- Preview Stage (1229x1536 scaled for clean viewing) -->
+        <!-- Preview Stage -->
         <div class="preview-stage">
             <div class="preview-scaler">
                 <div id="volunteer-card">
                     <div class="top-ribbon"></div>
 
-                    <!-- Watermark Logo -->
                     <div class="watermark-layer">
-                        <img class="watermark-logo" id="wm-logo" src="logo.png.jpeg" onerror="this.src='https://via.placeholder.com/600/ffffff/dc2626?text=LOGO'" alt="Watermark Logo">
+                        <img class="watermark-logo" id="wm-logo" src="logo.png.jpeg" crossorigin="anonymous" alt="Watermark Logo">
                     </div>
 
                     <div class="card-content">
-                        <!-- Top Header -->
                         <div class="card-header">
                             <div class="org-top-row">
-                                <img class="header-logo" id="hd-logo" src="logo.png.jpeg" onerror="this.src='https://via.placeholder.com/120/ffffff/dc2626?text=LOGO'" alt="Organization Logo">
-                                <div class="org-title" id="org-name-display">RAPIDLY SPREAD BLLOD BANK (RSBB)</div>
+                                <img class="header-logo" id="hd-logo" src="logo.png.jpeg" crossorigin="anonymous" alt="Organization Logo">
+                                <div class="org-title" id="org-name-display">RAPIDLY SPREAD BLOOD BANK (RSBB)</div>
                             </div>
-                            <div class="org-slogan" id="org-slogan-display">আপনার সংগঠনের স্লোগান এখানে লিখুন</div>
+                            <div class="org-slogan" id="org-slogan-display">স্বেচ্ছায় করি রক্তদান, হাঁসবে রোগী বাঁচবে প্রাণ</div>
                             <div class="event-main-title">আন্তর্জাতিক স্বেচ্ছাসেবী দিবস ২০২৬</div>
                             <div class="event-date">তারিখ: ৫ ই ডিসেম্বর ২০২৬</div>
                         </div>
 
-                        <!-- Middle: Left Photo + Right Details -->
                         <div class="middle-section">
                             <div class="photo-box">
-                                <img id="card-user-photo" src="https://via.placeholder.com/400x480/e2e8f0/475569?text=Volunteer+Photo" alt="Volunteer Photo">
+                                <img id="card-user-photo" src="https://via.placeholder.com/400x480/e2e8f0/475569?text=Volunteer+Photo" crossorigin="anonymous" alt="Volunteer Photo">
                             </div>
 
                             <div class="details-box">
@@ -506,17 +479,15 @@
                             </div>
                         </div>
 
-                        <!-- Pledge Section -->
                         <div class="pledge-section">
                             <div class="pledge-title">আমার অঙ্গীকার</div>
                             <div class="pledge-text" id="out-promise">স্বেচ্ছাসেবক হিসেবে সর্বদা মানবতার সেবায় নিবেদিত থাকব এবং সমাজের ইতিবাচক পরিবর্তনে ভূমিকা রাখব।</div>
                         </div>
 
-                        <!-- Footer: QR Left, ID & Verified by online Right -->
                         <div class="card-footer">
                             <div class="qr-area">
                                 <div class="qr-frame">
-                                    <img id="out-qr" src="" alt="QR Code">
+                                    <img id="out-qr" src="" crossorigin="anonymous" alt="QR Code">
                                 </div>
                                 <div class="qr-caption">QR কোড স্ক্যান করে<br>তথ্য যাচাই করুন</div>
                             </div>
@@ -534,14 +505,17 @@
 
     <script>
         // আপনার Google Apps Script Web App URL এখানে দিন
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxirCu5Fnm5BgXG5Uxqjh40aIQtFh5alBXfde9_xXJ4b9-Y_7JjXRU5BnQxn-wVCN5bHQ/exec";
+        const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
 
-        // Auto generate unique ID card number
         const randomDigits = Math.floor(1000 + Math.random() * 9000);
         const cardId = `VOL-2026-${randomDigits}`;
         document.getElementById("out-card-id").innerText = cardId;
 
         let hasPhoto = "No";
+        let uploadedUserImg = null;
+        let orgLogoImg = new Image();
+        orgLogoImg.crossOrigin = "anonymous";
+        orgLogoImg.src = "logo.png";
 
         function getSelectedTypes() {
             const selected = [];
@@ -581,8 +555,335 @@
             const reader = new FileReader();
             reader.onload = function(e) {
                 document.getElementById("card-user-photo").src = e.target.result;
+                const img = new Image();
+                img.onload = function() {
+                    uploadedUserImg = img;
+                };
+                img.src = e.target.result;
             };
             reader.readAsDataURL(file);
+        }
+
+        // Helper: Wrapped text drawer for Canvas
+        function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(" ");
+            let line = "";
+            let currentY = y;
+
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + " ";
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && n > 0) {
+                    ctx.fillText(line.trim(), x, currentY);
+                    line = words[n] + " ";
+                    currentY += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line.trim(), x, currentY);
+            return currentY + lineHeight;
+        }
+
+        // Helper: Draw label + wrapped value on same/next line cleanly
+        function drawLabeledWrapped(ctx, label, value, x, y, maxWidth, lineHeight, labelFont, valueFont, labelColor, valueColor) {
+            ctx.font = labelFont;
+            ctx.fillStyle = labelColor;
+            const labelWidth = ctx.measureText(label).width;
+            ctx.fillText(label, x, y);
+
+            const remainingWidth = maxWidth - labelWidth;
+            const words = value.split(" ");
+            let firstLine = "";
+            let idx = 0;
+
+            while (idx < words.length) {
+                const candidate = (firstLine ? firstLine + " " : "") + words[idx];
+                if (ctx.measureText(candidate).width <= remainingWidth || !firstLine) {
+                    firstLine = candidate;
+                    idx++;
+                } else {
+                    break;
+                }
+            }
+
+            ctx.font = valueFont;
+            ctx.fillStyle = valueColor;
+            ctx.fillText(firstLine, x + labelWidth, y);
+
+            let nextY = y + lineHeight;
+            if (idx < words.length) {
+                const restText = words.slice(idx).join(" ");
+                nextY = drawWrappedText(ctx, restText, x, nextY, maxWidth, lineHeight);
+            }
+            return nextY;
+        }
+
+        // Helper: Draw image with "object-fit: cover"
+        function drawCoverImage(ctx, img, dx, dy, dw, dh) {
+            if (!img || !img.complete || img.naturalWidth === 0) return;
+            const imgRatio = img.naturalWidth / img.naturalHeight;
+            const boxRatio = dw / dh;
+            let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+
+            if (imgRatio > boxRatio) {
+                sw = img.naturalHeight * boxRatio;
+                sx = (img.naturalWidth - sw) / 2;
+            } else {
+                sh = img.naturalWidth / boxRatio;
+                sy = (img.naturalHeight - sh) / 2;
+            }
+            ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+        }
+
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.roundRect(x, y, w, h, r);
+        }
+
+        async function generateFastCanvasCard(dataObj) {
+            const W = 1229;
+            const H = 1536;
+            const canvas = document.createElement("canvas");
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext("2d");
+
+            // Background Gradient
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+            bgGrad.addColorStop(0, "#fffafa");
+            bgGrad.addColorStop(0.45, "#ffffff");
+            bgGrad.addColorStop(1, "#fef2f2");
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Outer Border
+            ctx.strokeStyle = "#991b1b";
+            ctx.lineWidth = 28;
+            ctx.strokeRect(14, 14, W - 28, H - 28);
+
+            // Top Ribbon
+            const ribbonGrad = ctx.createLinearGradient(0, 0, W, 0);
+            ribbonGrad.addColorStop(0, "#dc2626");
+            ribbonGrad.addColorStop(0.5, "#f59e0b");
+            ribbonGrad.addColorStop(1, "#dc2626");
+            ctx.fillStyle = ribbonGrad;
+            ctx.fillRect(0, 0, W, 22);
+
+            // Center Watermark Logo
+            if (orgLogoImg.complete && orgLogoImg.naturalWidth > 0) {
+                ctx.save();
+                ctx.globalAlpha = 0.08;
+                const wmSize = 660;
+                ctx.drawImage(orgLogoImg, (W - wmSize) / 2, (H - wmSize) / 2 + 40, wmSize, wmSize);
+                ctx.restore();
+            }
+
+            // Header: Org Name + Logo
+            const orgName = document.getElementById("org-name-display").innerText.trim();
+            const orgSlogan = document.getElementById("org-slogan-display").innerText.trim();
+
+            ctx.font = "700 46px 'Hind Siliguri', 'Poppins', sans-serif";
+            const orgNameWidth = ctx.measureText(orgName).width;
+            const logoSize = 96;
+            const gap = 24;
+            const totalOrgRowW = logoSize + gap + orgNameWidth;
+            const rowStartX = (W - totalOrgRowW) / 2;
+
+            // Header Logo Circle
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(rowStartX + logoSize / 2, 112, logoSize / 2, 0, Math.PI * 2);
+            ctx.fillStyle = "#ffffff";
+            ctx.fill();
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = "#dc2626";
+            ctx.stroke();
+            ctx.clip();
+            drawCoverImage(ctx, orgLogoImg, rowStartX, 112 - logoSize / 2, logoSize, logoSize);
+            ctx.restore();
+
+            // Org Name
+            ctx.fillStyle = "#7f1d1d";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+            ctx.fillText(orgName, rowStartX + logoSize + gap, 114);
+
+            // Slogan
+            ctx.textAlign = "center";
+            ctx.font = "500 26px 'Hind Siliguri', 'Poppins', sans-serif";
+            ctx.fillStyle = "#475569";
+            ctx.fillText(orgSlogan, W / 2, 192);
+
+            // Event Title
+            ctx.font = "700 56px 'Hind Siliguri', 'Poppins', sans-serif";
+            ctx.fillStyle = "#dc2626";
+            ctx.fillText("আন্তর্জাতিক স্বেচ্ছাসেবী দিবস ২০২৬", W / 2, 265);
+
+            // Date
+            ctx.font = "500 28px 'Hind Siliguri', 'Poppins', sans-serif";
+            ctx.fillStyle = "#64748b";
+            ctx.fillText("তারিখ: ৫ ই ডিসেম্বর ২০২৬", W / 2, 322);
+
+            // Divider Line
+            ctx.strokeStyle = "#fecaca";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(68, 360);
+            ctx.lineTo(W - 68, 360);
+            ctx.stroke();
+
+            // Middle Section: Left Photo (350x410) + Right Details
+            const midY = 398;
+            const photoX = 68;
+            const photoW = 350;
+            const photoH = 410;
+
+            ctx.save();
+            drawRoundedRect(ctx, photoX, midY, photoW, photoH, 26);
+            ctx.fillStyle = "#f1f5f9";
+            ctx.fill();
+            ctx.clip();
+            if (uploadedUserImg) {
+                drawCoverImage(ctx, uploadedUserImg, photoX, midY, photoW, photoH);
+            } else {
+                ctx.fillStyle = "#475569";
+                ctx.font = "600 26px 'Hind Siliguri', sans-serif";
+                ctx.fillText("Volunteer Photo", photoX + photoW / 2, midY + photoH / 2);
+            }
+            ctx.restore();
+
+            drawRoundedRect(ctx, photoX, midY, photoW, photoH, 26);
+            ctx.strokeStyle = "#dc2626";
+            ctx.lineWidth = 8;
+            ctx.stroke();
+
+            // Right Details Box
+            const boxX = 464;
+            const boxW = W - boxX - 68;
+            const boxH = 445;
+
+            ctx.save();
+            drawRoundedRect(ctx, boxX, midY, boxW, boxH, 24);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = "#e2e8f0";
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.textAlign = "left";
+            ctx.textBaseline = "top";
+            let curY = midY + 26;
+            const innerX = boxX + 30;
+            const innerMaxW = boxW - 60;
+            const lblFont = "700 28px 'Hind Siliguri', sans-serif";
+            const valFont = "600 28px 'Hind Siliguri', sans-serif";
+
+            // Name
+            curY = drawLabeledWrapped(ctx, "নাম: ", dataObj.name, innerX, curY, innerMaxW, 38, lblFont, valFont, "#7f1d1d", "#0f172a");
+            curY += 12;
+
+            // Type Badges
+            ctx.font = lblFont;
+            ctx.fillStyle = "#7f1d1d";
+            const typeLblW = ctx.measureText("টাইপ: ").width;
+            ctx.fillText("টাইপ: ", innerX, curY);
+
+            let badgeX = innerX + typeLblW;
+            dataObj.typesArray.forEach(t => {
+                ctx.font = "700 23px 'Hind Siliguri', sans-serif";
+                const tw = ctx.measureText(t).width + 32;
+                drawRoundedRect(ctx, badgeX, curY - 2, tw, 38, 19);
+                ctx.fillStyle = "#fee2e2";
+                ctx.fill();
+                ctx.strokeStyle = "#fca5a5";
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.fillStyle = "#b91c1c";
+                ctx.fillText(t, badgeX + 16, curY + 3);
+                badgeX += tw + 12;
+            });
+            curY += 52;
+
+            // District
+            curY = drawLabeledWrapped(ctx, "জেলা: ", dataObj.district, innerX, curY, innerMaxW, 38, lblFont, valFont, "#7f1d1d", "#0f172a");
+            curY += 12;
+
+            // Upazila
+            curY = drawLabeledWrapped(ctx, "উপজেলা: ", dataObj.upazila, innerX, curY, innerMaxW, 38, lblFont, valFont, "#7f1d1d", "#0f172a");
+            curY += 12;
+
+            // Experience
+            drawLabeledWrapped(ctx, "স্বেচ্ছায় সেবায় আমার অভিজ্ঞতা: ", dataObj.experience, innerX, curY, innerMaxW, 36, lblFont, "600 26px 'Hind Siliguri', sans-serif", "#7f1d1d", "#0f172a");
+
+            // Pledge Section
+            const pledgeY = 890;
+            const pledgeH = 225;
+            drawRoundedRect(ctx, 68, pledgeY, W - 136, pledgeH, 18);
+            ctx.fillStyle = "rgba(254, 242, 242, 0.94)";
+            ctx.fill();
+
+            ctx.fillStyle = "#dc2626";
+            ctx.fillRect(68, pledgeY, 12, pledgeH);
+
+            ctx.font = "700 30px 'Hind Siliguri', sans-serif";
+            ctx.fillStyle = "#991b1b";
+            ctx.fillText("আমার অঙ্গীকার", 104, pledgeY + 22);
+
+            ctx.font = "500 27px 'Hind Siliguri', sans-serif";
+            ctx.fillStyle = "#1e293b";
+            drawWrappedText(ctx, dataObj.promise, 104, pledgeY + 66, W - 208, 38);
+
+            // Footer Line
+            const footerY = 1155;
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(68, footerY);
+            ctx.lineTo(W - 68, footerY);
+            ctx.stroke();
+
+            // QR Left
+            const qrY = footerY + 28;
+            const qrSize = 145;
+            drawRoundedRect(ctx, 68, qrY, qrSize, qrSize, 16);
+            ctx.fillStyle = "#ffffff";
+            ctx.fill();
+            ctx.strokeStyle = "#0f172a";
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            const qrImgEl = document.getElementById("out-qr");
+            if (qrImgEl.complete && qrImgEl.naturalWidth > 0) {
+                ctx.drawImage(qrImgEl, 76, qrY + 8, qrSize - 16, qrSize - 16);
+            }
+
+            ctx.font = "600 22px 'Hind Siliguri', sans-serif";
+            ctx.fillStyle = "#475569";
+            ctx.fillText("QR কোড স্ক্যান করে", 235, qrY + 42);
+            ctx.fillText("তথ্য যাচাই করুন", 235, qrY + 74);
+
+            // Right ID & Verified by online
+            ctx.textAlign = "right";
+            const idText = dataObj.cardId;
+            ctx.font = "700 32px 'Poppins', 'Hind Siliguri', sans-serif";
+            const idBoxW = ctx.measureText(idText).width + 48;
+            const idBoxX = W - 68 - idBoxW;
+
+            drawRoundedRect(ctx, idBoxX, qrY + 14, idBoxW, 56, 12);
+            ctx.fillStyle = "#0f172a";
+            ctx.fill();
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText(idText, W - 92, qrY + 25);
+
+            ctx.font = "700 26px 'Poppins', sans-serif";
+            ctx.fillStyle = "#15803d";
+            ctx.fillText("Verified by online", W - 68, qrY + 92);
+
+            return canvas.toDataURL("image/png");
         }
 
         async function submitAndDownload() {
@@ -599,69 +900,52 @@
             statusEl.style.color = "#0369a1";
             statusEl.innerText = "অনুগ্রহ করে অপেক্ষা করুন...";
 
-            const payload = {
+            const typesArray = getSelectedTypes();
+            const dataObj = {
                 cardId: cardId,
                 name: nameVal,
-                type: getSelectedTypes().join(", "),
-                district: document.getElementById("in-district").value.trim() || "-",
-                upazila: document.getElementById("in-upazila").value.trim() || "-",
-                experience: document.getElementById("in-experience").value.trim() || "-",
-                promise: document.getElementById("in-promise").value.trim() || "-",
+                typesArray: typesArray,
+                type: typesArray.join(", "),
+                district: document.getElementById("in-district").value.trim() || "রাজশাহী",
+                upazila: document.getElementById("in-upazila").value.trim() || "বোয়ালিয়া",
+                experience: document.getElementById("in-experience").value.trim() || "মানবিক ও সামাজিক কাজে সক্রিয় অংশগ্রহণ।",
+                promise: document.getElementById("in-promise").value.trim() || "স্বেচ্ছাসেবক হিসেবে সর্বদা মানবতার সেবায় নিবেদিত থাকব এবং সমাজের ইতিবাচক পরিবর্তনে ভূমিকা রাখব।",
                 hasPhoto: hasPhoto
             };
 
             if (SCRIPT_URL && SCRIPT_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
                 try {
-                    await fetch(SCRIPT_URL, {
+                    fetch(SCRIPT_URL, {
                         method: "POST",
                         mode: "no-cors",
                         headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(payload)
+                        body: JSON.stringify(dataObj)
                     });
                 } catch (err) {
                     console.error("Sheet error:", err);
                 }
             }
 
-            const scaler = document.querySelector(".preview-scaler");
-            const targetCard = document.getElementById("volunteer-card");
-
-            // সাময়িকভাবে scale বন্ধ করে একদম 1229x1536 সাইজে ক্যাপচার
-            const prevTransform = scaler.style.transform;
-            scaler.style.transform = "none";
-
-            // ইমেজ ও ফন্ট যেন ক্যানভাসে ঠিকমতো রেন্ডার হয়
-            await new Promise(resolve => setTimeout(resolve, 150));
-
-            html2canvas(targetCard, {
-                width: 1229,
-                height: 1536,
-                windowWidth: 1229,
-                windowHeight: 1536,
-                scale: 1,
-                useCORS: true,
-                allowTaint: true,
-                scrollX: 0,
-                scrollY: 0
-            }).then(canvas => {
-                // আবার আগের প্রিভিউ স্কেলে ফিরিয়ে আনা
-                scaler.style.transform = prevTransform;
-
+            try {
+                const pngUrl = await generateFastCanvasCard(dataObj);
                 const link = document.createElement("a");
                 link.download = `${nameVal.replace(/\s+/g, "_")}_${cardId}_1229x1536.png`;
-                link.href = canvas.toDataURL("image/png");
+                link.href = pngUrl;
                 link.click();
 
-                btn.disabled = false;
-                btn.innerText = "সাবমিট ও কার্ড ডাউনলোড করুন";
                 statusEl.style.color = "#15803d";
                 statusEl.innerText = "সফলভাবে ডাটা সংরক্ষিত হয়েছে এবং কার্ড ডাউনলোড শুরু হয়েছে!";
-            }).catch(err => {
-                scaler.style.transform = prevTransform;
-                console.error("Download error:", err);
+            } catch (err) {
+                console.error("Canvas error:", err);
+                statusEl.style.color = "#dc2626";
+                statusEl.innerText = "ছবি তৈরিতে সমস্যা হয়েছে, আবার চেষ্টা করুন।";
+            } finally {
                 btn.disabled = false;
                 btn.innerText = "সাবমিট ও কার্ড ডাউনলোড করুন";
-                statusEl.style.color = "#dc2626";
-                statusEl.innerText = "ছবি ডাউনলোডে সমস্যা হয়েছে, আবার চেষ্টা করুন।";
-            });
+            }
         }
+
+        updateCard();
+    </script>
+</body>
+</html>
